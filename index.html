@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nongkrong Academy — #ENTREPRENEURCLASS Batch 2027</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#04060E',
+            surface: '#0B1021',
+            electric: '#2563EB',
+            skybright: '#38BDF8',
+            aurora: '#6366F1',
+          },
+          animation: {
+            'float-slow': 'float 8s ease-in-out infinite',
+            'float-delayed': 'float 10s ease-in-out 2s infinite',
+            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+            'shimmer': 'shimmer 2.5s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) translateX(0px)' },
+              '50%': { transform: 'translateY(-18px) translateX(8px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.6', transform: 'scale(1)' },
+              '50%': { opacity: '1', transform: 'scale(1.06)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Dark Space Aesthetics 2027 */
+    :root {
+      --bg-obsidian: #04060E;
+      --glass-bg: rgba(15, 23, 42, 0.52);
+      --glass-border: rgba(255, 255, 255, 0.09);
+      --electric-blue: #2563EB;
+      --sky-accent: #38BDF8;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #F8FAFC;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle 2027 Dot Grid Background */
+    .bg-dot-grid {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Liquid Glassmorphism */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(17, 24, 48, 0.72), rgba(8, 12, 26, 0.62));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .glass-nav {
+      background: rgba(6, 10, 22, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Mouse-Tracking Radial Spotlight */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+      --spot-color: rgba(56, 189, 248, 0.16);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+    }
+
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        480px circle at var(--mouse-x) var(--mouse-y),
+        var(--spot-color),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    .spotlight-card:hover {
+      border-color: rgba(56, 189, 248, 0.32);
+      transform: translateY(-3px);
+    }
+
+    .spotlight-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Primary Glow Button */
+    .btn-electric {
+      background: linear-gradient(135deg, #2563EB 0%, #3B82F6 50%, #38BDF8 100%);
+      background-size: 200% auto;
+      box-shadow: 0 0 28px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .btn-electric:hover {
+      background-position: right center;
+      box-shadow: 0 0 38px rgba(56, 189, 248, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transform: translateY(-2px);
+    }
+
+    /* Gradient Text */
+    .text-gradient-hero {
+      background: linear-gradient(135deg, #FFFFFF 10%, #93C5FD 55%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .text-gradient-aurora {
+      background: linear-gradient(90deg, #60A5FA 0%, #818CF8 50%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Smooth Accordion Transition */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Curriculum Card Accent Variants */
+    .curr-core {
+      --spot-color: rgba(37, 99, 235, 0.22);
+      border-left: 3px solid #3B82F6;
+    }
+    .curr-special {
+      --spot-color: rgba(236, 72, 153, 0.22);
+      border-left: 3px solid #EC4899;
+    }
+    .curr-bonus {
+      --spot-color: rgba(16, 185, 129, 0.22);
+      border-left: 3px solid #10B981;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #04060E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3B82F6;
+    }
+  </style>
+</head>
+<body class="font-sans selection:bg-blue-500/30 selection:text-sky-200">
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] w-0 bg-gradient-to-r from-blue-600 via-sky-400 to-indigo-400 z-[100] transition-all duration-75 shadow-[0_0_12px_rgba(56,189,248,0.8)]"></div>
+
+  <!-- Ambient Background Layer -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-dot-grid">
+    <div class="absolute -top-32 -left-24 w-[480px] h-[480px] rounded-full bg-blue-600/20 blur-[120px] animate-float-slow"></div>
+    <div class="absolute top-1/3 -right-32 w-[520px] h-[520px] rounded-full bg-indigo-600/15 blur-[130px] animate-float-delayed"></div>
+    <div class="absolute bottom-0 left-1/3 w-[440px] h-[440px] rounded-full bg-sky-500/10 blur-[120px]"></div>
+  </div>
+
+  <!-- =========================================================
+       1. FLOATING GLASS NAVBAR
+       ========================================================= -->
+  <header class="fixed top-4 inset-x-0 z-50 px-4 sm:px-6">
+    <nav class="max-w-7xl mx-auto glass-nav rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between shadow-2xl">
+      <!-- Brand Logo (Inline SVG Precision) -->
+      <a href="#hero" class="flex items-center gap-3 group focus:outline-none" aria-label="Nongkrong Academy Home">
+        <svg class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="nRibbonMain" x1="8" y1="54" x2="56" y2="10" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0047AB" />
+              <stop offset="50%" stop-color="#2563EB" />
+              <stop offset="100%" stop-color="#60A5FA" />
+            </linearGradient>
+            <linearGradient id="nRibbonFold" x1="20" y1="12" x2="44" y2="52" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#60A5FA" />
+              <stop offset="55%" stop-color="#1D4ED8" />
+              <stop offset="100%" stop-color="#003580" />
+            </linearGradient>
+            <filter id="dotGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="2.5" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+          </defs>
+          <!-- Left 3D Ribbon Leg -->
+          <path d="M12 45C12 31 13 18 22 14C27 12 31 15 33 21L23 44C21 49 12 51 12 45Z" fill="url(#nRibbonMain)" />
+          <!-- Center Diagonal 3D Fold -->
+          <path d="M22 14C28 12 33 16 36 24L42 41C44 47 38 52 33 50C29 48 27 44 25 38L19 21C18 17 19 15 22 14Z" fill="url(#nRibbonFold)" />
+          <!-- Right 3D Ribbon Leg -->
+          <path d="M52 19C52 33 51 46 42 50C37 52 33 49 31 43L41 20C43 15 52 13 52 19Z" fill="url(#nRibbonMain)" />
+          <!-- Bottom-Left Glowing Dot -->
+          <circle cx="11" cy="51" r="4.2" fill="#60A5FA" filter="url(#dotGlow)" />
+          <circle cx="11" cy="51" r="2" fill="#E0F2FE" />
+          <!-- Top-Right Glowing Dot -->
+          <circle cx="53" cy="13" r="4.2" fill="#38BDF8" filter="url(#dotGlow)" />
+          <circle cx="53" cy="13" r="2" fill="#E0F2FE" />
+        </svg>
+        <div class="flex flex-col leading-none">
+          <div class="font-display font-bold text-sm sm:text-base tracking-tight">
+            <span class="text-slate-100">NONGKRONG</span>
+            <span class="text-[#3B82F6] ml-1">ACADEMY</span>
+          </div>
+          <span class="text-[9px] sm:text-[10px] font-semibold tracking-[0.26em] text-[#60A5FA] mt-1">
+            #ENTREPRENEURCLASS
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#tentang" class="nav-link hover:text-white transition-colors">Tentang</a>
+        <a href="#ekosistem" class="nav-link hover:text-white transition-colors">Ekosistem</a>
+        <a href="#kurikulum" class="nav-link hover:text-white transition-colors">Kurikulum</a>
+        <a href="#investasi" class="nav-link hover:text-white transition-colors">Investasi</a>
+        <a href="#faq" class="nav-link hover:text-white transition-colors">FAQ</a>
+      </div>
+
+      <!-- CTA & Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="https://nongkrongacademy.tujuhub.id/level-1-entrepreneur/checkout" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 btn-electric text-white text-sm font-semibold px-5 py-2.5 rounded-xl cursor-pointer">
+          <span>Daftar Sekarang</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </a>
+
+        <!-- Hamburger Menu Button -->
+        <button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:bg-white/10 transition" aria-label="Toggle Menu">
+          <svg id="hamburger-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden max-w-7xl mx-auto mt-2 glass-nav rounded-2xl p-5 flex-col gap-4 shadow-2xl">
+      <a href="#tentang" class="mobile-nav-link text-slate-200 hover:text-sky-400 font-medium py-1.5">Tentang</a>
+      <a href="#ekosistem" class="mobile-nav-link text-slate-200 hover:text-sky-400 font-medium py-1.5">Ekosistem</a>
+      <a href="#kurikulum" class="mobile-nav-link text-slate-200 hover:text-sky-400 font-medium py-1.5">Kurikulum</a>
+      <a href="#investasi" class="mobile-nav-link text-slate-200 hover:text-sky-400 font-medium py-1.5">Investasi</a>
+      <a href="#faq" class="mobile-nav-link text-slate-200 hover:text-sky-400 font-medium py-1.5">FAQ</a>
+      <a href="https://nongkrongacademy.tujuhub.id/level-1-entrepreneur/checkout" target="_blank" rel="noopener noreferrer" class="w-full btn-electric text-white text-center font-semibold py-3 rounded-xl mt-2 block">
+        Daftar Sekarang — Rp 1.499.000
+      </a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- =========================================================
+         2. HERO SECTION
+         ========================================================= -->
+    <section id="hero" class="pt-32 pb-20 lg:pt-40 lg:pb-28 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-6 space-y-7 reveal">
+          <!-- Pill Badge -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-400/25 text-xs sm:text-sm font-semibold text-sky-300 tracking-wide">
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-ping absolute"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-400 relative"></span>
+            <span>BATCH 2027 DIBUKA • KUOTA TERBATAS</span>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="font-display font-bold text-4xl sm:text-5xl xl:text-[56px] leading-[1.08] tracking-tight text-gradient-hero">
+            BUSINESS BLUEPRINT UNTUK ENTREPRENEUR MODERN.
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
+            Ubah obrolan nongkrong jadi bisnis nyata yang <span class="text-white font-semibold">profitable &amp; scalable</span>. Belajar langsung dari praktisi bisnis bersama komunitas <span class="text-sky-400 font-semibold">Nongkrong Academy</span>.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <a href="https://nongkrongacademy.tujuhub.id/level-1-entrepreneur/checkout" target="_blank" rel="noopener noreferrer" class="btn-electric text-white font-semibold px-7 py-4 rounded-2xl text-center flex items-center justify-center gap-2.5 cursor-pointer">
+              <span>Daftar Kelas — Rp 1.499.000</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <a href="#kurikulum" class="glass-card hover:bg-white/10 text-slate-100 font-semibold px-7 py-4 rounded-2xl text-center transition flex items-center justify-center gap-2">
+              <span>Lihat Kurikulum</span>
+              <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+          </div>
+
+          <!-- Animated Counter Stats -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
+            <div>
+              <div class="font-display font-bold text-2xl sm:text-3xl text-white">
+                <span class="counter" data-target="1500">0</span><span class="text-sky-400">+</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Alumni Founder</p>
+            </div>
+            <div>
+              <div class="font-display font-bold text-2xl sm:text-3xl text-white">
+                <span class="counter" data-target="8">0</span><span class="text-sky-400">+</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Praktisi Mentor</p>
+            </div>
+            <div>
+              <div class="font-display font-bold text-2xl sm:text-3xl text-white">
+                <span class="counter" data-target="12">0</span><span class="text-sky-400">+</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Blueprint &amp; Template</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual: 2027 Interactive Bento Dashboard Preview -->
+        <div class="lg:col-span-6 reveal">
+          <div class="relative p-2 sm:p-4">
+            <!-- Outer Glow Ring -->
+            <div class="absolute inset-0 bg-gradient-to-tr from-blue-600/25 via-indigo-500/15 to-sky-400/25 rounded-[32px] blur-2xl"></div>
+
+            <div class="relative grid grid-cols-12 gap-3.5 sm:gap-4">
+              <!-- Card 1: Live Session & Revenue Growth -->
+              <div class="col-span-12 sm:col-span-7 glass-card spotlight-card rounded-3xl p-5">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30">
+                    <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse"></span>
+                    LIVE CLASS 2027
+                  </span>
+                  <span class="text-xs text-slate-400 font-mono">Q1–Q4 Scale</span>
+                </div>
+                <p class="text-xs text-slate-400">Rata-rata Pertumbuhan Omzet Alumni</p>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span class="font-display font-bold text-2xl sm:text-3xl text-white">+318%</span>
+                  <span class="text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md">▲ YoY Verified</span>
+                </div>
+                <!-- Mini SVG Sparkline Chart -->
+                <svg class="w-full h-24 mt-4" viewBox="0 0 260 80" fill="none">
+                  <defs>
+                    <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="80" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
+                      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M5 68 C45 64, 60 50, 95 48 C130 46, 150 28, 185 24 C215 20, 235 10, 255 6 L255 80 L5 80 Z" fill="url(#chartFill)"/>
+                  <path d="M5 68 C45 64, 60 50, 95 48 C130 46, 150 28, 185 24 C215 20, 235 10, 255 6" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="255" cy="6" r="4" fill="#38BDF8"/>
+                </svg>
+              </div>
+
+              <!-- Card 2: Mentor Lineup Preview -->
+              <div class="col-span-12 sm:col-span-5 glass-card spotlight-card rounded-3xl p-5 flex flex-col justify-between">
+                <div>
+                  <p class="text-xs font-semibold text-sky-400 uppercase tracking-wider">Praktisi Mentor</p>
+                  <h3 class="font-display font-bold text-lg text-white mt-1">Belajar dari Pelaku Nyata</h3>
+                </div>
+                <div class="space-y-3 my-4">
+                  <div class="flex items-center gap-3 p-2 rounded-xl bg-white/5 border border-white/5">
+                    <div class="w-9 h-9 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center font-bold text-xs text-white shrink-0">AR</div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-semibold text-white truncate">Andika Ramadhan</p>
+                      <p class="text-[11px] text-slate-400 truncate">Founder F&amp;B 40+ Outlet</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3 p-2 rounded-xl bg-white/5 border border-white/5">
+                    <div class="w-9 h-9 rounded-full bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center font-bold text-xs text-white shrink-0">NS</div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-semibold text-white truncate">Nadia Salsabila</p>
+                      <p class="text-[11px] text-slate-400 truncate">CEO D2C Brand Miliaran</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="text-[11px] text-slate-400 flex items-center justify-between">
+                  <span>+6 Mentor Lainnya</span>
+                  <span class="text-sky-400 font-semibold">Batch 2027</span>
+                </div>
+              </div>
+
+              <!-- Card 3: Community Atmosphere -->
+              <div class="col-span-12 glass-card spotlight-card rounded-3xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                  <div class="flex -space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-blue-600 border-2 border-[#0B1021] flex items-center justify-center text-xs font-bold">RF</div>
+                    <div class="w-10 h-10 rounded-full bg-indigo-500 border-2 border-[#0B1021] flex items-center justify-center text-xs font-bold">DK</div>
+                    <div class="w-10 h-10 rounded-full bg-sky-500 border-2 border-[#0B1021] flex items-center justify-center text-xs font-bold">MA</div>
+                    <div class="w-10 h-10 rounded-full bg-slate-800 border-2 border-[#0B1021] flex items-center justify-center text-[11px] font-bold text-sky-300">+1.5k</div>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-white">Nongkrong Circle Community</p>
+                    <p class="text-xs text-slate-400">Online Discord &amp; Offline Coffee Meetup di Kota Besar</p>
+                  </div>
+                </div>
+                <span class="px-3 py-1.5 rounded-xl bg-blue-500/15 border border-blue-400/30 text-xs font-semibold text-sky-300 shrink-0">
+                  Akses Seumur Hidup
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. VALUE PROPOSITION (BENTO GRID 2027)
+         ========================================================= -->
+    <section id="tentang" class="py-20 lg:py-28 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-sky-400">Kenapa Nongkrong Academy?</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mt-3 leading-tight">
+            Bangun Bisnis Bukan dari Tebakan, Tapi dari <span class="text-gradient-aurora">Blueprint yang Teruji</span>
+          </h2>
+        </div>
+
+        <!-- Asymmetric Bento Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+          <!-- Bento 1 (Wide) -->
+          <div class="md:col-span-7 glass-card spotlight-card rounded-3xl p-7 sm:p-8 reveal">
+            <div class="w-12 h-12 rounded-2xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-sky-400 mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-3">Strategi Praktis 0-to-1 &amp; Scaling</h3>
+            <p class="text-slate-300 leading-relaxed">
+              Bukan teori buku teks yang usang. Kamu akan mendapatkan framework eksekusi langkah demi langkah—mulai dari meramu ide pertama hingga membangun sistem yang siap bertumbuh ke level berikutnya.
+            </p>
+          </div>
+
+          <!-- Bento 2 -->
+          <div class="md:col-span-5 glass-card spotlight-card rounded-3xl p-7 sm:p-8 reveal">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-3">Validasi Pasar &amp; Cashflow Sehat</h3>
+            <p class="text-slate-300 leading-relaxed">
+              Hindari bakar uang tanpa arah. Pelajari cara uji pasar cepat, hitung unit economics, dan jaga arus kas agar bisnis tetap profit sejak hari pertama.
+            </p>
+          </div>
+
+          <!-- Bento 3 -->
+          <div class="md:col-span-5 glass-card spotlight-card rounded-3xl p-7 sm:p-8 reveal">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400 mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-3">Networking Bareng Sesama Founder</h3>
+            <p class="text-slate-300 leading-relaxed">
+              Lingkungan menentukan kecepatanmu. Bertemu partner bisnis, co-founder, hingga klien pertamamu di ekosistem Nongkrong Circle.
+            </p>
+          </div>
+
+          <!-- Bento 4 (Wide) -->
+          <div class="md:col-span-7 glass-card spotlight-card rounded-3xl p-7 sm:p-8 reveal">
+            <div class="w-12 h-12 rounded-2xl bg-pink-500/15 border border-pink-400/30 flex items-center justify-center text-pink-400 mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-3">Pendampingan Langsung Praktisi</h3>
+            <p class="text-slate-300 leading-relaxed">
+              Tanya jawab langsung dan bedah kasus bisnismu secara real-time bersama mentor yang benar-benar telah melewati fase jatuh bangun dan berhasil menembus omzet miliaran.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. EKOSISTEM SECTION (4 ALTERNATING BLOCKS WITH UI MOCKUPS)
+         ========================================================= -->
+    <section id="ekosistem" class="py-20 lg:py-28 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-sky-400">Ekosistem Lengkap</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mt-3 leading-tight">
+            Not Just a Business Class, It's The <span class="text-gradient-aurora">Ecosystem for Entrepreneurs</span>
+          </h2>
+        </div>
+
+        <div class="space-y-20 lg:space-y-24">
+          <!-- Feature 1 -->
+          <div class="grid lg:grid-cols-12 gap-10 items-center reveal">
+            <div class="lg:col-span-6">
+              <div class="glass-card rounded-3xl p-6 border border-blue-500/20">
+                <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  </div>
+                  <span class="text-xs font-mono text-sky-400">Live Case Study Room</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="bg-slate-900/90 rounded-2xl p-4 border border-white/10">
+                    <div class="w-10 h-10 rounded-full bg-blue-600/30 text-sky-300 flex items-center justify-center font-bold text-sm mb-3">M</div>
+                    <p class="text-xs font-semibold text-white">Mentor Bedah Bisnis</p>
+                    <p class="text-[11px] text-emerald-400 mt-1">● Speaking Live</p>
+                  </div>
+                  <div class="bg-slate-900/90 rounded-2xl p-4 border border-white/10">
+                    <div class="text-[11px] text-slate-400 mb-2">Live Q&amp;A Panel</div>
+                    <div class="space-y-1.5">
+                      <div class="h-2 bg-blue-500/30 rounded w-5/6"></div>
+                      <div class="h-2 bg-white/10 rounded w-4/6"></div>
+                      <div class="h-2 bg-sky-400/30 rounded w-full"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-6 space-y-4">
+              <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-blue-500/15 text-sky-300 border border-blue-400/25">01 • INTERACTIVE LEARNING</span>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-white">Live Interactive Class &amp; Bedah Kasus Bisnis Nyata</h3>
+              <p class="text-slate-300 leading-relaxed">
+                Setiap pekan kamu ikut sesi live interaktif yang membedah studi kasus bisnis lokal Indonesia. Bukan sekadar nonton rekaman pasif—kamu bisa langsung berdiskusi dan mendapat feedback konkret.
+              </p>
+            </div>
+          </div>
+
+          <!-- Feature 2 (Reversed) -->
+          <div class="grid lg:grid-cols-12 gap-10 items-center reveal">
+            <div class="lg:col-span-6 lg:order-2">
+              <div class="glass-card rounded-3xl p-6 border border-indigo-500/20">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs font-semibold text-indigo-300">Nongkrong Circle • Meetup Schedule</span>
+                  <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300">Offline &amp; Online</span>
+                </div>
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                    <div>
+                      <p class="text-sm font-semibold text-white">Founder Coffee &amp; Pitch Night</p>
+                      <p class="text-xs text-slate-400">Jakarta • Bandung • Semarang • Surabaya</p>
+                    </div>
+                    <span class="text-xs font-semibold text-sky-400">RSVP ✓</span>
+                  </div>
+                  <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                    <div>
+                      <p class="text-sm font-semibold text-white">Private Discord #Deal-Flow</p>
+                      <p class="text-xs text-slate-400">Cari Co-Founder, Supplier &amp; Kolaborasi</p>
+                    </div>
+                    <span class="text-xs font-semibold text-emerald-400">1.500+ Active</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-6 lg:order-1 space-y-4">
+              <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-400/25">02 • HIGH-VALUE NETWORK</span>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-white">Nongkrong Circle &amp; Founder Networking</h3>
+              <p class="text-slate-300 leading-relaxed">
+                Masuk ke lingkaran pengusaha muda yang satu frekuensi. Mulai dari diskusi santai di grup eksklusif hingga sesi Offline Nongkrong Meetup untuk membuka peluang kolaborasi bisnis nyata.
+              </p>
+            </div>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="grid lg:grid-cols-12 gap-10 items-center reveal">
+            <div class="lg:col-span-6">
+              <div class="glass-card rounded-3xl p-6 border border-sky-500/20">
+                <div class="text-xs font-mono text-sky-300 mb-4">PLUG-AND-PLAY BUSINESS TOOLKIT</div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="p-3.5 rounded-2xl bg-blue-500/10 border border-blue-400/20">
+                    <p class="text-xs font-bold text-white">Financial Model.xlsx</p>
+                    <p class="text-[11px] text-slate-400 mt-1">Proyeksi Cashflow &amp; BEP</p>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-indigo-500/10 border border-indigo-400/20">
+                    <p class="text-xs font-bold text-white">Investor Pitch Deck</p>
+                    <p class="text-[11px] text-slate-400 mt-1">15 Slide Siap Pakai</p>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/20">
+                    <p class="text-xs font-bold text-white">SOP Operational Pack</p>
+                    <p class="text-[11px] text-slate-400 mt-1">Hiring, KPI &amp; Delegasi</p>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-pink-500/10 border border-pink-400/20">
+                    <p class="text-xs font-bold text-white">Marketing Funnel Map</p>
+                    <p class="text-[11px] text-slate-400 mt-1">Script Ads &amp; Closing</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-6 space-y-4">
+              <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/25">03 • READY-TO-USE ASSETS</span>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-white">Plug-and-Play Business Toolkit</h3>
+              <p class="text-slate-300 leading-relaxed">
+                Hemat ratusan jam kerja. Dapatkan 12+ template siap pakai mencakup Financial Model, Pitch Deck, SOP Tim, hingga Marketing Funnel yang tinggal kamu sesuaikan untuk bisnismu.
+              </p>
+            </div>
+          </div>
+
+          <!-- Feature 4 (Reversed) -->
+          <div class="grid lg:grid-cols-12 gap-10 items-center reveal">
+            <div class="lg:col-span-6 lg:order-2">
+              <div class="glass-card rounded-3xl p-6 border border-cyan-500/20">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs font-semibold text-cyan-300">AI Business Copilot 2027</span>
+                  <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300">Lifetime Portal</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-950/80 border border-white/10 font-mono text-xs text-slate-300 space-y-2">
+                  <p class="text-sky-400">&gt; Prompt: Analisis kompetitor &amp; buat strategi pricing...</p>
+                  <p class="text-slate-400">✓ 50+ AI Automation Prompts siap copy-paste</p>
+                  <p class="text-emerald-400">✓ Rekaman HD &amp; Update Materi 2027 Selamanya</p>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-6 lg:order-1 space-y-4">
+              <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/25">04 • FUTURE-READY</span>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-white">Lifetime Access Portal &amp; AI Business Copilot</h3>
+              <p class="text-slate-300 leading-relaxed">
+                Akses semua rekaman kelas, pembaruan materi 2027, dan koleksi prompt AI Business Copilot untuk mempercepat riset pasar, pembuatan konten, hingga otomasi operasional bisnismu.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. PROGRAM SCHEDULE BANNER + LIVE COUNTDOWN
+         ========================================================= -->
+    <section class="py-12 px-4 sm:px-6 reveal">
+      <div class="max-w-7xl mx-auto">
+        <div class="relative rounded-[32px] p-8 sm:p-10 lg:p-12 overflow-hidden border border-blue-400/30 bg-gradient-to-br from-[#0D1B4C] via-[#131742] to-[#081226] shadow-[0_25px_70px_-15px_rgba(37,99,235,0.35)]">
+          <div class="absolute -right-20 -top-20 w-72 h-72 bg-sky-500/20 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="relative grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-3">
+              <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-sky-300">Program Schedule Batch 2027</span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-white">
+                6 Minggu Intensif Transformasi Bisnis
+              </h2>
+              <p class="text-slate-200 text-sm sm:text-base">
+                8 Sesi Live Interaktif + 2 Sesi Special Founder Talk + 1 Offline Nongkrong Meetup. Jadwal fleksibel di malam hari &amp; akhir pekan (rekaman HD tersedia).
+              </p>
+            </div>
+
+            <!-- Live Countdown Timer -->
+            <div class="lg:col-span-5">
+              <p class="text-xs uppercase tracking-widest text-sky-300 font-semibold mb-3 lg:text-right">Penutupan Early Bird Dalam:</p>
+              <div class="grid grid-cols-4 gap-2.5 sm:gap-3">
+                <div class="glass-card rounded-2xl p-3 text-center">
+                  <div id="cd-days" class="font-display font-bold text-2xl sm:text-3xl text-white">04</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Hari</div>
+                </div>
+                <div class="glass-card rounded-2xl p-3 text-center">
+                  <div id="cd-hours" class="font-display font-bold text-2xl sm:text-3xl text-white">12</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Jam</div>
+                </div>
+                <div class="glass-card rounded-2xl p-3 text-center">
+                  <div id="cd-mins" class="font-display font-bold text-2xl sm:text-3xl text-white">45</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Menit</div>
+                </div>
+                <div class="glass-card rounded-2xl p-3 text-center">
+                  <div id="cd-secs" class="font-display font-bold text-2xl sm:text-3xl text-sky-400">30</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Detik</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. KURIKULUM & MENTOR LINEUP (INTERAKTIF)
+         ========================================================= -->
+    <section id="kurikulum" class="py-20 lg:py-28 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-10 reveal">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-sky-400">Kurikulum &amp; Mentor Lineup</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mt-3">
+            Silabus Lengkap <span class="text-gradient-aurora">Business Blueprint 2027</span>
+          </h2>
+          <p class="text-slate-400 mt-3 text-sm sm:text-base">Klik setiap modul untuk melihat detail materi yang akan kamu pelajari.</p>
+        </div>
+
+        <!-- Interactive Filter Tabs -->
+        <div class="flex flex-wrap justify-center gap-2.5 mb-10 reveal" id="curriculum-filters">
+          <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white shadow-lg shadow-blue-600/30 transition cursor-pointer">
+            Semua Modul (10)
+          </button>
+          <button data-filter="core" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition cursor-pointer">
+            Core Blueprint
+          </button>
+          <button data-filter="special" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition cursor-pointer">
+            Special Talk
+          </button>
+          <button data-filter="bonus" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition cursor-pointer">
+            Bonus Scale-Up
+          </button>
+        </div>
+
+        <!-- Curriculum Cards Grid -->
+        <div id="curriculum-grid" class="grid md:grid-cols-2 gap-5">
+          <!-- Cards populated cleanly via JS for maintainability & smooth interactivity -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. INVESTASI / HARGA (FOKUS UTAMA Rp 1.499.000,-)
+         ========================================================= -->
+    <section id="investasi" class="py-20 lg:py-28 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-sky-400">Investasi Program</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mt-3">
+            Investasi Terbaik untuk <span class="text-gradient-aurora">Masa Depan Bisnismu</span>
+          </h2>
+        </div>
+
+        <!-- Main Highlighted Pricing Showcase -->
+        <div class="relative rounded-[32px] p-[1.5px] bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-500 shadow-[0_30px_90px_-20px_rgba(37,99,235,0.5)] reveal">
+          <div class="bg-[#070B19] rounded-[31px] p-7 sm:p-10 lg:p-12 grid lg:grid-cols-12 gap-10 items-center">
+            <!-- Left Price & Quota -->
+            <div class="lg:col-span-6 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/15 border border-sky-400/35 text-xs font-bold text-sky-300 tracking-wide">
+                EARLY BIRD BATCH 2027 • HEMAT 57%
+              </div>
+
+              <div>
+                <h3 class="font-display font-bold text-2xl sm:text-3xl text-white">
+                  Nongkrong Academy — Full Access Pass
+                </h3>
+                <p class="text-slate-400 text-sm mt-2">Sekali bayar, akses materi &amp; komunitas seumur hidup tanpa biaya langganan.</p>
+              </div>
+
+              <div class="pt-2">
+                <div class="text-slate-400 line-through text-lg font-medium">Rp 3.500.000,-</div>
+                <div class="font-display font-bold text-4xl sm:text-5xl text-white tracking-tight mt-1">
+                  Rp 1.499.000<span class="text-sky-400">,-</span>
+                </div>
+              </div>
+
+              <!-- Quota Progress Bar -->
+              <div class="space-y-2">
+                <div class="flex justify-between text-xs font-semibold">
+                  <span class="text-amber-300">🔥 Kuota Early Bird Hampir Habis</span>
+                  <span class="text-white">Tersisa 14 dari 100 kursi</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full w-[86%] rounded-full bg-gradient-to-r from-blue-500 via-sky-400 to-amber-400"></div>
+                </div>
+              </div>
+
+              <a href="https://nongkrongacademy.tujuhub.id/level-1-entrepreneur/checkout" target="_blank" rel="noopener noreferrer" class="w-full btn-electric text-white font-bold text-base py-4 rounded-2xl cursor-pointer flex items-center justify-center gap-2">
+                <span>Daftar Sekarang — Rp 1.499.000</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </a>
+
+              <!-- Payment Methods & Guarantee -->
+              <div class="pt-3 border-t border-white/10 space-y-2 text-xs text-slate-400">
+                <p class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                  Garansi Materi Update 2027 &amp; Transaksi 100% Aman
+                </p>
+                <p>Metode Pembayaran: <span class="text-slate-200 font-medium">QRIS, Virtual Account (BCA/Mandiri/BNI), Transfer Bank &amp; E-Wallet</span></p>
+              </div>
+            </div>
+
+            <!-- Right Benefits Checklist -->
+            <div class="lg:col-span-6 glass-card rounded-3xl p-6 sm:p-7 space-y-4">
+              <p class="text-sm font-bold text-sky-300 uppercase tracking-wider">Semua yang Kamu Dapatkan:</p>
+              <ul class="space-y-3.5 text-sm sm:text-base text-slate-200">
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-blue-500/20 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span><strong>8 Modul Live Interaktif</strong> + Rekaman HD Akses Seumur Hidup</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-blue-500/20 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span><strong>2 Special Founder Talks</strong> bersama CEO &amp; Praktisi Miliaran</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-blue-500/20 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span><strong>12+ Template Bisnis &amp; Keuangan</strong> (Financial Model, Pitch Deck, SOP)</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-blue-500/20 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span><strong>Akses Komunitas Nongkrong Circle</strong> (Discord &amp; Grup Eksklusif)</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-blue-500/20 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span><strong>Tiket Offline Networking Meetup</strong> bersama Mentor &amp; Alumni</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-blue-500/20 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span><strong>E-Certificate, Live Pitching &amp; Business Clinic</strong> + AI Prompt Pack</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. FAQ SECTION (ACCORDION)
+         ========================================================= -->
+    <section id="faq" class="py-20 lg:py-28 px-4 sm:px-6">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-12 reveal">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-sky-400">Pertanyaan Umum</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-3">Everything You Need to Know</h2>
+        </div>
+
+        <div class="space-y-3.5 reveal" id="faq-container">
+          <!-- FAQ Items -->
+          <div class="accordion-item glass-card rounded-2xl">
+            <button class="accordion-trigger w-full flex items-center justify-between p-5 sm:p-6 text-left font-semibold text-white cursor-pointer">
+              <span>Apakah cocok untuk yang belum punya bisnis sama sekali?</span>
+              <svg class="accordion-chevron w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-5 sm:px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed">
+                Sangat cocok! Kurikulum kami disusun berurutan mulai dari Modul 01 (Mindset &amp; Validasi Ide Anti-Boncos) sehingga pemula bisa memulai dengan fondasi yang benar, sekaligus relevan bagi pebisnis yang ingin scale-up.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item glass-card rounded-2xl">
+            <button class="accordion-trigger w-full flex items-center justify-between p-5 sm:p-6 text-left font-semibold text-white cursor-pointer">
+              <span>Bagaimana jika saya berhalangan hadir saat sesi live?</span>
+              <svg class="accordion-chevron w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-5 sm:px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed">
+                Tenang saja. Setiap sesi live direkam dalam kualitas HD dan langsung diunggah ke Member Portal maksimal 24 jam setelah kelas selesai. Kamu bisa menontonnya kapan saja dengan akses seumur hidup.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item glass-card rounded-2xl">
+            <button class="accordion-trigger w-full flex items-center justify-between p-5 sm:p-6 text-left font-semibold text-white cursor-pointer">
+              <span>Apakah biaya Rp 1.499.000,- sudah termasuk semua modul &amp; komunitas?</span>
+              <svg class="accordion-chevron w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-5 sm:px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed">
+                Ya, 100% sudah termasuk semuanya! Tidak ada biaya tersembunyi. Sekali bayar Rp 1.499.000,- kamu langsung mendapat semua modul inti, Special Founder Talks, 12+ template bisnis, akses komunitas Nongkrong Circle, dan tiket offline meetup.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item glass-card rounded-2xl">
+            <button class="accordion-trigger w-full flex items-center justify-between p-5 sm:p-6 text-left font-semibold text-white cursor-pointer">
+              <span>Kapan dan di mana sesi offline nongkrongnya dilaksanakan?</span>
+              <svg class="accordion-chevron w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-5 sm:px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed">
+                Sesi Offline Nongkrong Meetup diadakan di minggu ke-6 program di kota-kota besar (Jakarta, Bandung, Semarang, Surabaya, dan Yogyakarta). Bagi peserta di luar kota, tersedia juga sesi Virtual Networking &amp; Business Clinic.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item glass-card rounded-2xl">
+            <button class="accordion-trigger w-full flex items-center justify-between p-5 sm:p-6 text-left font-semibold text-white cursor-pointer">
+              <span>Bagaimana metode pembayarannya?</span>
+              <svg class="accordion-chevron w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-5 sm:px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed">
+                Kami mendukung pembayaran instan melalui QRIS, Virtual Account (BCA, Mandiri, BNI, BRI), Transfer Bank, dan E-Wallet (GoPay, OVO, Dana). Akses portal langsung aktif otomatis setelah pembayaran terkonfirmasi.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item glass-card rounded-2xl">
+            <button class="accordion-trigger w-full flex items-center justify-between p-5 sm:p-6 text-left font-semibold text-white cursor-pointer">
+              <span>Apakah peserta akan mendapatkan sertifikat?</span>
+              <svg class="accordion-chevron w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-5 sm:px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed">
+                Tentu! Setiap peserta yang menyelesaikan program akan memperoleh E-Certificate resmi dari Nongkrong Academy (#ENTREPRENEURCLASS Batch 2027) yang dapat dicantumkan di LinkedIn maupun portofolio bisnis.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         9. FINAL CTA BANNER
+         ========================================================= -->
+    <section class="py-16 px-4 sm:px-6 reveal">
+      <div class="max-w-6xl mx-auto glass-card rounded-[32px] p-8 sm:p-12 lg:p-16 text-center relative overflow-hidden border border-sky-400/25">
+        <div class="absolute inset-0 bg-gradient-to-r from-blue-600/15 via-indigo-600/10 to-sky-500/15 pointer-events-none"></div>
+        <div class="relative max-w-3xl mx-auto space-y-6">
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-white leading-tight">
+            Punya Pertanyaan Sebelum Bergabung? Konsultasi Gratis Bareng Tim Nongkrong Academy!
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base">
+            Jangan biarkan ide bisnismu hanya berhenti di meja kopi. Mulai langkah nyatamu hari ini bersama ribuan entrepreneur modern Indonesia.
+          </p>
+          <div class="flex flex-col sm:flex-row justify-center gap-4 pt-2">
+            <a href="https://nongkrongacademy.tujuhub.id/level-1-entrepreneur/checkout" target="_blank" rel="noopener noreferrer" class="btn-electric text-white font-semibold px-8 py-4 rounded-2xl cursor-pointer inline-flex items-center justify-center">
+              Daftar Kelas (Rp 1.499.000)
+            </a>
+            <a href="https://wa.me/6281234567890?text=Halo%20Tim%20Nongkrong%20Academy,%20saya%20ingin%20konsultasi%20mengenai%20Batch%202027" target="_blank" rel="noopener noreferrer" class="glass-card hover:bg-white/10 text-white font-semibold px-8 py-4 rounded-2xl transition inline-flex items-center justify-center gap-2">
+              <span>Tanya via WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       10. FOOTER MODERN
+       ========================================================= -->
+  <footer class="relative z-10 border-t border-white/10 bg-[#03050B] pt-16 pb-10 px-4 sm:px-6 mt-12">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+      <div class="md:col-span-5 space-y-4">
+        <!-- Footer Logo SVG -->
+        <div class="flex items-center gap-3">
+          <svg class="w-10 h-10 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 45C12 31 13 18 22 14C27 12 31 15 33 21L23 44C21 49 12 51 12 45Z" fill="url(#nRibbonMain)" />
+            <path d="M22 14C28 12 33 16 36 24L42 41C44 47 38 52 33 50C29 48 27 44 25 38L19 21C18 17 19 15 22 14Z" fill="url(#nRibbonFold)" />
+            <path d="M52 19C52 33 51 46 42 50C37 52 33 49 31 43L41 20C43 15 52 13 52 19Z" fill="url(#nRibbonMain)" />
+            <circle cx="11" cy="51" r="4" fill="#60A5FA" />
+            <circle cx="53" cy="13" r="4" fill="#38BDF8" />
+          </svg>
+          <div class="flex flex-col leading-none">
+            <div class="font-display font-bold text-base">
+              <span class="text-slate-100">NONGKRONG</span>
+              <span class="text-[#3B82F6] ml-1">ACADEMY</span>
+            </div>
+            <span class="text-[10px] font-semibold tracking-[0.26em] text-[#60A5FA] mt-1">#ENTREPRENEURCLASS</span>
+          </div>
+        </div>
+        <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+          Ekosistem edukasi dan komunitas entrepreneur modern Indonesia. Mengubah obrolan santai menjadi bisnis nyata yang bertumbuh dan berdampak.
+        </p>
+      </div>
+
+      <div class="md:col-span-3 space-y-3">
+        <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Navigasi</h4>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li><a href="#tentang" class="hover:text-sky-400 transition">Tentang Program</a></li>
+          <li><a href="#ekosistem" class="hover:text-sky-400 transition">Ekosistem</a></li>
+          <li><a href="#kurikulum" class="hover:text-sky-400 transition">Kurikulum &amp; Mentor</a></li>
+          <li><a href="#investasi" class="hover:text-sky-400 transition">Investasi</a></li>
+          <li><a href="#faq" class="hover:text-sky-400 transition">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-4 space-y-3">
+        <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Kontak &amp; Komunitas</h4>
+        <p class="text-sm text-slate-400">halo@nongkrongacademy.id</p>
+        <p class="text-sm text-slate-400">Jakarta • Semarang • Surabaya, Indonesia</p>
+        <div class="flex items-center gap-3 pt-2">
+          <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-sky-400 hover:border-sky-400/40 transition">IG</a>
+          <a href="#" aria-label="LinkedIn" class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-sky-400 hover:border-sky-400/40 transition">IN</a>
+          <a href="#" aria-label="YouTube" class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-sky-400 hover:border-sky-400/40 transition">YT</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <p>© 2027 Nongkrong Academy. All rights reserved.</p>
+      <p>Designed with 2027 Futuristic Web Aesthetics</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       VANILLA JAVASCRIPT (INTERACTIVITY & ANIMATIONS)
+       ========================================================= -->
+  <script>
+    // 1. Curriculum Data (10 Modules)
+    const curriculumData = [
+      {
+        num: '01.',
+        category: 'core',
+        badge: 'CORE BLUEPRINT',
+        title: 'Entrepreneur Mindset & Validasi Ide Anti-Boncos',
+        mentor: 'Andika Ramadhan',
+        initials: 'AR',
+        role: 'Founder F&B 40+ Outlet',
+        syllabus: ['Cara menemukan masalah bernilai tinggi di pasar', 'Framework validasi ide dalam 7 hari tanpa modal besar', 'Menghindari jebakan ego founder pemula']
+      },
+      {
+        num: 'SP.',
+        category: 'special',
+        badge: 'SPECIAL FOUNDER TALK',
+        title: 'Dari Obrolan Kopi ke Omzet Miliaran (Founder Story)',
+        mentor: 'Nadia Salsabila',
+        initials: 'NS',
+        role: 'CEO D2C Beauty Brand',
+        syllabus: ['Kisah nyata membangun brand dari nol hingga ratusan ribu pelanggan', 'Strategi pivot saat menghadapi krisis modal', 'Sesi Q&A terbuka langsung bersama founder']
+      },
+      {
+        num: '02.',
+        category: 'core',
+        badge: 'CORE BLUEPRINT',
+        title: 'Business Model Canvas 2027 & Pricing Strategy',
+        mentor: 'Dimas Prakoso',
+        initials: 'DP',
+        role: 'Ex-VP Strategy Unicorn',
+        syllabus: ['Merancang model bisnis yang tahan banting di era AI', 'Psikologi harga & menentukan margin profit sehat', 'Membuat penawaran yang sulit ditolak pasar']
+      },
+      {
+        num: '03.',
+        category: 'core',
+        badge: 'CORE BLUEPRINT',
+        title: 'Brand Positioning & Organic Content Engine',
+        mentor: 'Raka Mahendra',
+        initials: 'RM',
+        role: 'Creative Director & Brand Strategist',
+        syllabus: ['Membangun diferensiasi brand agar tidak perang harga', 'Sistem konten organik TikTok, Reels & LinkedIn', 'Mengubah audiens menjadi komunitas loyal']
+      },
+      {
+        num: '04.',
+        category: 'core',
+        badge: 'CORE BLUEPRINT',
+        title: 'Performance Marketing & High-Converting Funnel',
+        mentor: 'Kevin Wijaya',
+        initials: 'KW',
+        role: 'Growth Lead 50+ Brands',
+        syllabus: ['Struktur Meta Ads & TikTok Ads yang profitable', 'Landing page & WhatsApp funnel berkonversi tinggi', 'Membaca metrik ROAS, CPA, dan retargeting']
+      },
+      {
+        num: 'SP.',
+        category: 'special',
+        badge: 'SPECIAL FOUNDER TALK',
+        title: 'Membangun Tim Solid & Kultur Startup Sehat',
+        mentor: 'Clara Tanuwijaya',
+        initials: 'CT',
+        role: 'Co-Founder Tech & People Leader',
+        syllabus: ['Cara merekrut A-Player dengan budget terbatas', 'Menyusun KPI yang adil dan transparan', 'Menjaga retensi tim agar bisnis jalan tanpa drama']
+      },
+      {
+        num: '05.',
+        category: 'core',
+        badge: 'CORE BLUEPRINT',
+        title: 'Cashflow Management, Unit Economics & Profit Mastery',
+        mentor: 'Hendra Gunawan',
+        initials: 'HG',
+        role: 'Fractional CFO & Financial Advisor',
+        syllabus: ['Memisahkan keuangan pribadi dan bisnis sejak hari pertama', 'Membaca laporan Laba Rugi, Neraca & Arus Kas', 'Praktik langsung menggunakan Template Financial Model']
+      },
+      {
+        num: '06.',
+        category: 'core',
+        badge: 'CORE BLUEPRINT',
+        title: 'Sales Closing System & B2B/B2C Partnership',
+        mentor: 'Fajar Nugroho',
+        initials: 'FN',
+        role: 'Head of Sales & Partnership',
+        syllabus: ['Script closing anti-penolakan untuk tim CS & Sales', 'Teknik negosiasi B2B dan kemitraan strategis', 'Membangun repeat order & customer lifetime value']
+      },
+      {
+        num: '07.',
+        category: 'core',
+        badge: 'CORE BLUEPRINT',
+        title: 'Scaling Up, Sistemasi SOP & AI Automation untuk Bisnis',
+        mentor: 'Bima Aryo',
+        initials: 'BA',
+        role: 'Business Automation Architect',
+        syllabus: ['Menyusun SOP operasional agar bisnis autopilot', 'Implementasi AI Agent untuk CS, riset & operasional', 'Roadmap ekspansi cabang dan lini produk baru']
+      },
+      {
+        num: 'BN.',
+        category: 'bonus',
+        badge: 'BONUS SCALE-UP',
+        title: 'Live Pitching, Business Clinic & Offline Nongkrong Networking',
+        mentor: 'All Mentors & Alumni',
+        initials: 'NA',
+        role: 'Nongkrong Circle Ecosystem',
+        syllabus: ['Presentasi bisnis langsung di depan mentor & sesama founder', 'Bedah masalah spesifik bisnismu di Business Clinic', 'Offline Coffee Networking Meetup untuk kolaborasi nyata']
+      }
+    ];
+
+    // Render Curriculum Cards
+    const curriculumGrid = document.getElementById('curriculum-grid');
+    function renderCurriculum(filter = 'all') {
+      const filtered = filter === 'all' ? curriculumData : curriculumData.filter(item => item.category === filter);
+      curriculumGrid.innerHTML = filtered.map((item, idx) => {
+        const accentClass = item.category === 'special' ? 'curr-special' : item.category === 'bonus' ? 'curr-bonus' : 'curr-core';
+        const badgeColor = item.category === 'special'
+          ? 'text-pink-300 bg-pink-500/15 border-pink-400/30'
+          : item.category === 'bonus'
+          ? 'text-emerald-300 bg-emerald-500/15 border-emerald-400/30'
+          : 'text-sky-300 bg-blue-500/15 border-blue-400/30';
+        const avatarBg = item.category === 'special'
+          ? 'from-pink-500 to-rose-600'
+          : item.category === 'bonus'
+          ? 'from-emerald-500 to-teal-600'
+          : 'from-blue-500 to-indigo-600';
+
+        return `
+          <div class="accordion-item glass-card spotlight-card ${accentClass} rounded-2xl p-5 sm:p-6 cursor-pointer" onclick="toggleCurriculumCard(this)">
+            <div class="flex items-start justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-display font-bold text-2xl text-white/90">${item.num}</span>
+                  <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${badgeColor}">${item.badge}</span>
+                </div>
+                <h3 class="font-display font-bold text-lg text-white leading-snug">${item.title}</h3>
+              </div>
+              <svg class="accordion-chevron w-5 h-5 text-slate-400 shrink-0 mt-1 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+
+            <div class="flex items-center gap-3 mt-4 pt-4 border-t border-white/10">
+              <div class="w-9 h-9 rounded-full bg-gradient-to-br ${avatarBg} flex items-center justify-center text-xs font-bold text-white shrink-0">${item.initials}</div>
+              <div>
+                <p class="text-xs font-semibold text-white">${item.mentor}</p>
+                <p class="text-[11px] text-slate-400">${item.role}</p>
+              </div>
+            </div>
+
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <ul class="mt-4 pt-3 border-t border-white/5 space-y-2 text-xs sm:text-sm text-slate-300">
+                  ${item.syllabus.map(point => `<li class="flex items-start gap-2"><span class="text-sky-400">•</span><span>${point}</span></li>`).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      attachSpotlightEvents();
+    }
+
+    function toggleCurriculumCard(el) {
+      el.classList.toggle('open');
+    }
+
+    // Filter Buttons Logic
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-blue-600', 'text-white', 'shadow-lg', 'shadow-blue-600/30');
+          b.classList.add('bg-white/5', 'text-slate-300', 'border', 'border-white/10');
+        });
+        btn.classList.add('bg-blue-600', 'text-white', 'shadow-lg', 'shadow-blue-600/30');
+        btn.classList.remove('bg-white/5', 'text-slate-300', 'border', 'border-white/10');
+        renderCurriculum(btn.dataset.filter);
+      });
+    });
+
+    // 2. Real-time Mouse Spotlight Effect
+    function attachSpotlightEvents() {
+      document.querySelectorAll('.spotlight-card').forEach(card => {
+        card.onmousemove = (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        };
+      });
+    }
+
+    // 3. FAQ Accordion
+    document.querySelectorAll('#faq-container .accordion-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.accordion-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('#faq-container .accordion-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // 4. Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      mobileMenu.classList.toggle('flex');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+      });
+    });
+
+    // 5. Live Countdown Timer (4 Days from now)
+    const targetTime = Date.now() + (4 * 24 * 60 * 60 * 1000) + (12 * 60 * 60 * 1000);
+    function updateCountdown() {
+      const diff = Math.max(0, targetTime - Date.now());
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // 6. Scroll Progress Bar & Reveal Animations + Animated Counters
+    const scrollProgress = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = `${percent}%`;
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // Trigger counter animation if inside
+          entry.target.querySelectorAll('.counter').forEach(counter => {
+            if (counter.dataset.animated) return;
+            counter.dataset.animated = 'true';
+            const target = +counter.dataset.target;
+            const duration = 1400;
+            const start = performance.now();
+            function tick(now) {
+              const progress = Math.min((now - start) / duration, 1);
+              const val = Math.floor(progress * target);
+              counter.textContent = val.toLocaleString('id-ID');
+              if (progress < 1) requestAnimationFrame(tick);
+              else counter.textContent = target.toLocaleString('id-ID');
+            }
+            requestAnimationFrame(tick);
+          });
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Initialize
+    renderCurriculum('all');
+    attachSpotlightEvents();
+  </script>
+</body>
+</html>
